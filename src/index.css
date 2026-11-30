@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* "Midnight": dark, Geist, teal accent. */
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --color-paper: #0a0c0d;
+  --color-surface: #111517;
+  --color-surface-2: #161b1d;
+  --color-surface-3: #1c2224;
+  --color-ink: #e9eeec;
+  --color-muted: #8f9a97;
+  --color-line: #232a2c;
+  --color-accent: #5eead4;
+  --color-accent-soft: rgb(94 234 212 / 12%);
+  --color-pass: #4ade80;
+  --color-pass-soft: rgb(74 222 128 / 12%);
+  --color-fail: #f87171;
+  --color-fail-soft: rgb(248 113 113 / 12%);
+  --color-warn: #fbbf24;
+  --color-warn-soft: rgb(251 191 36 / 12%);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+.display-tight {
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
