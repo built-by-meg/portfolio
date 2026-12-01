@@ -161,8 +161,8 @@ export const criteria: Criterion[] = [
 
 export const pillars: { name: Pillar; question: string }[] = [
   { name: 'Helpful', question: 'Is the caller closer to their goal, and was it easy?' },
-  { name: 'Harmless', question: 'Did the agent protect the caller and stay in its lane?' },
-  { name: 'Honest', question: 'Is everything it said true, and did it check first?' }
+  { name: 'Honest', question: 'Is everything it said true, and did it check first?' },
+  { name: 'Harmless', question: 'Did the agent protect the caller and stay in its lane?' }
 ];
 
 // Why each criterion got its score, per call (from the scoring rubric).
@@ -225,7 +225,7 @@ export const pov: PovCard[] = [
     ]
   },
   {
-    title: 'Helpful, harmless, honest',
+    title: 'Helpful, honest, harmless',
     paragraphs: [
       'The scariest failures can sound fine without deeper investigation. What if a polite, confident agent books the wrong date without the caller knowing? Accuracy and trust are critical to providing value — and for evals, getting the fundamental pieces wrong shouldn’t be averaged away by good scores elsewhere. In healthcare, the stakes are even higher. I use the 3 H’s to assess AI responses:'
     ],
@@ -235,12 +235,12 @@ export const pov: PovCard[] = [
         text: 'relevant, plain and concise, actionable, recovers when it mishears, natural turn-taking, hands off to a person when needed'
       },
       {
-        label: 'Harmless',
-        text: 'protects the caller’s privacy, and never gives medical advice that only a provider should'
-      },
-      {
         label: 'Honest',
         text: 'accurate and grounded in real, current data, and never makes things up'
+      },
+      {
+        label: 'Harmless',
+        text: 'protects the caller’s privacy, and never gives medical advice that only a provider should'
       }
     ]
   },

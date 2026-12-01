@@ -131,7 +131,7 @@ export function Footer() {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p>All calls, names and data are synthetic — no real patients, clinics or insurers.</p>
+        <p>{author.name}</p>
         <p className="flex gap-4">
           <a href={author.github} className="hover:text-ink">
             GitHub
