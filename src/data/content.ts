@@ -211,17 +211,44 @@ export const scoreReasons: Record<string, Record<string, string>> = {
 
 // ---------- My point of view on evals ----------
 
-export const pov = [
+export type PovCard = {
+  title: string;
+  paragraphs: string[];
+  points?: { label: string; text: string }[];
+};
+
+export const pov: PovCard[] = [
   {
     title: 'Start from the job and the surface',
-    body: 'Before any rubric — what is the caller trying to get done, what does the business need, and what does the surface allow? A caller can’t skim or scroll back, so an answer that works in a chat window can fail on the phone. The test I start with — would I want to keep going?'
+    paragraphs: [
+      'Before any rubric — what is the caller trying to get done, what does the business need, and what does the surface allow? Unlike a chat response, a caller can’t skim or scroll back, so an answer that works on a screen can fail over the phone. Design for real moments — someone confused about a bill from six months ago, or calling from the car on school drop-off with Disney songs playing in the back seat.'
+    ]
   },
   {
     title: 'Helpful, harmless, honest',
-    body: 'The scariest failure sounds fine: a polite, confident agent that books the wrong date. So accuracy is its own critical criterion, and a critical failure can’t be averaged away by good scores elsewhere.'
+    paragraphs: [
+      'The scariest failures can sound fine without deeper investigation. What if a polite, confident agent books the wrong date without the caller knowing? Accuracy and trust are critical to providing value — and for evals, getting the fundamental pieces wrong shouldn’t be averaged away by good scores elsewhere. In healthcare, the stakes are even higher. I use the 3 H’s to assess AI responses:'
+    ],
+    points: [
+      {
+        label: 'Helpful',
+        text: 'relevant, plain and concise, actionable, recovers when it mishears, natural turn-taking, hands off to a person when needed'
+      },
+      {
+        label: 'Harmless',
+        text: 'protects the caller’s privacy, and never gives medical advice that only a provider should'
+      },
+      {
+        label: 'Honest',
+        text: 'accurate and grounded in real, current data, and never makes things up'
+      }
+    ]
   },
   {
-    title: 'Check facts on every call, judge experience on a sample',
-    body: 'Pass/fail checkpoints catch what a good-sounding call hides. Whole-call scores catch what a checklist can’t. And a useful eval points to where the fix belongs, not just what broke.'
+    title: 'Sweat the response details AND the end-to-end UX',
+    paragraphs: [
+      'Checkpoints are your checklist — objective yes/no checks that run on every call. Example: “Did the agent read the date back before booking?”',
+      'But someone also needs to review the full experience — listening to calls and reading transcripts (AI graders can help!). Imagine an agent that reads the date back three times in one call, or sounds robotic and can’t carry a conversation. The checklist passes, but the eval should still fail if the user wouldn’t want to talk to the same voice agent again.'
+    ]
   }
 ];

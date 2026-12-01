@@ -1,6 +1,6 @@
 import { HeroBackground, HeroHeadline, ThemedCard } from '../theme';
 import { Pill } from './ui';
-import { author, calls, criteria, pillars, pov } from '../data/content';
+import { author, calls, pov } from '../data/content';
 import { criterionTotal } from '../lib/format';
 
 export function Nav() {
@@ -35,8 +35,9 @@ export function Hero() {
           <HeroHeadline />
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
             I build evals for AI recommendations that drive product-led growth. Here, I test my eval philosophy on
-            something new — voice agents answering patient calls at a medical practice. Run a call through the eval
-            below. And if you have any thoughts or want to discuss, I’d love to connect.
+            something new — voice agents answering patient calls at a medical practice. Some principles carry over,
+            some change for voice, and some are new. Run a call through the eval below — and if you have thoughts or
+            want to discuss, I’d love to connect!
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a href="#lab" className="rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition hover:bg-accent">
@@ -74,19 +75,19 @@ export function Pov() {
           <ThemedCard key={p.title}>
             <span className="font-mono text-xs text-muted">0{i + 1}</span>
             <h3 className="mt-2 font-display text-2xl leading-tight text-ink">{p.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{p.body}</p>
-            {i === 1 && (
-              <div className="mt-4 space-y-1.5">
-                {pillars.map(pl => (
-                  <p key={pl.name} className="text-xs leading-relaxed text-muted">
-                    <span className="font-medium text-ink">{pl.name}:</span>{' '}
-                    {criteria
-                      .filter(c => c.pillar === pl.name)
-                      .map(c => c.name.toLowerCase())
-                      .join(', ')}
-                  </p>
+            {p.paragraphs.map(text => (
+              <p key={text} className="mt-3 text-sm leading-relaxed text-muted">
+                {text}
+              </p>
+            ))}
+            {p.points && (
+              <ul className="mt-4 space-y-2">
+                {p.points.map(pt => (
+                  <li key={pt.label} className="text-sm leading-relaxed text-muted">
+                    <span className="font-medium text-ink">{pt.label}</span> — {pt.text}
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
           </ThemedCard>
         ))}
