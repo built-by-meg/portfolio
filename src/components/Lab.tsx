@@ -32,8 +32,9 @@ export default function Lab() {
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent">Try it · Eval lab</p>
           <h2 className="font-display text-4xl leading-[1.05] text-ink">Pick a call, read it, run the eval</h2>
           <p className="mt-3 text-muted">
-            Four synthetic patient calls to the same dermatology office. In each pair, one agent gets it right and one
-            doesn’t, and every agent is polite. Decide whether you’d pass it, then see how the eval scores it and why.
+            Here are four calls to the same dermatology office. In each pair, one agent gets it right and one doesn’t,
+            and every agent is polite, so listen closely. Make your call first. Then run the eval to see how I’d score
+            it by applying the principles above.
           </p>
           <p className="mt-2 text-xs text-muted">
             All calls, names and data are synthetic — no real patients, clinics or insurers.

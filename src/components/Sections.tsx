@@ -1,7 +1,5 @@
 import { HeroBackground, HeroHeadline, ThemedCard } from '../theme';
-import { Pill } from './ui';
-import { author, calls, pov } from '../data/content';
-import { criterionTotal } from '../lib/format';
+import { author, pov } from '../data/content';
 
 export function Nav() {
   return (
@@ -91,37 +89,6 @@ export function Pov() {
             )}
           </ThemedCard>
         ))}
-      </div>
-    </section>
-  );
-}
-
-export function ResultsStrip() {
-  return (
-    <section id="results" className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
-      <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <p className="font-medium text-ink">Same rubric, all four calls</p>
-          <p className="text-sm text-muted">The eval separates the calls that got it right from the ones that didn’t.</p>
-        </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {calls.map(c => {
-            const r = c.sim.expected_results;
-            const { total, max } = criterionTotal(r.criterion_scores);
-            return (
-              <div key={c.sim.simulation_id} className="flex items-center justify-between rounded-xl bg-surface-2 px-4 py-3">
-                <div>
-                  <p className="text-sm font-medium text-ink">{c.label}</p>
-                  <p className="text-xs text-muted">
-                    {c.sim.variant === 'golden' ? 'Passing example' : 'Failing example'} ·{' '}
-                    {Math.round((total / max) * 100)}% · {r.checkpoint_summary.critical_failures} critical fails
-                  </p>
-                </div>
-                <Pill tone={r.call_grade === 'PASS' ? 'pass' : 'fail'}>{r.call_grade}</Pill>
-              </div>
-            );
-          })}
-        </div>
       </div>
     </section>
   );

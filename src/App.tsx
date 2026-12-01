@@ -1,5 +1,5 @@
 import Lab from './components/Lab';
-import { Footer, Hero, Nav, Pov, ResultsStrip } from './components/Sections';
+import { Footer, Hero, Nav, Pov } from './components/Sections';
 
 export default function App() {
   return (
@@ -9,7 +9,6 @@ export default function App() {
         <Hero />
         <Pov />
         <Lab />
-        <ResultsStrip />
       </main>
       <Footer />
     </>
