@@ -1,8 +1,17 @@
-# Portfolio: Meg Garland
+# What does good sound like?
 
-Personal portfolio site. The first project is an interactive case study, **Evaluating voice AI agents for healthcare**. It tests my eval philosophy, built on evals for AI recommendations that drive product-led growth, on a new use case — voice agents that answer patient calls.
+**[View the live site →](https://built-by-meg.github.io/portfolio/)**
 
-Visitors can read four synthetic patient calls, guess whether each call should pass, run the eval, and see every checkpoint, score and reason.
+I build evals for AI recommendations that drive product-led growth. This case study applies my eval principles to something new, voice agents answering patient calls at a medical practice.
+
+Pick one of four calls, decide whether you'd pass it, then run the eval. You'll see the checklist that runs on every call, the full experience review, and how the grade was decided.
+
+**The principles behind it**
+- Start from the job and the surface
+- Helpful, honest, harmless
+- Sweat the response details AND the end-to-end UX
+
+*A personal project. Views are my own, not my employer's. All calls, names and data are synthetic.*
 
 ## Run it locally
 
@@ -18,15 +27,13 @@ npm run build    # production build in dist/
 
 | Path | What it is |
 |---|---|
-| `src/data/content.ts` | **All the words on the site.** Edit your POV, call labels and score reasons here. |
-| `src/data/sim-*.json` | The four simulated calls, with transcripts, checkpoints and the answer key |
-| `src/components/Lab.tsx` | The interactive eval lab: transcript, run the eval, results |
-| `src/components/Sections.tsx` | Nav, hero, POV cards, results strip, footer |
+| `src/data/content.ts` | All the words on the site: POV cards, criteria definitions, score reasons |
+| `src/data/sim-*.json` | The four calls, with transcripts, checklist items and the answer key |
+| `src/components/Lab.tsx` | The eval lab: transcript, run the eval, results |
+| `src/components/Sections.tsx` | Nav, hero, POV cards, footer |
+| `src/theme.tsx` | Hero background, headline animation, card style |
 | `src/components/reactbits/` | Animation components from [React Bits](https://reactbits.dev) (MIT + Commons Clause) |
-
-The simulation files come from the case study folder. After editing them there, run `npm run sync-data` to copy them in.
 
 ## Notes
 
-- All calls, names and data are synthetic.
-- `package.json` overrides `rollup` with `@rollup/wasm-node`, because Windows Smart App Control blocks Rollup's native binary on this machine. The WebAssembly build behaves the same, just a bit slower.
+- `package.json` overrides `rollup` with `@rollup/wasm-node`. On Windows machines with Smart App Control, Rollup's native binary is blocked, and the WebAssembly build works the same, just a bit slower.
