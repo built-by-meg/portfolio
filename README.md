@@ -1,5 +1,7 @@
 # What does good sound like?
 
+*Case study 01 · Evaluating voice AI agents for healthcare*
+
 **[View the live site →](https://built-by-meg.github.io/portfolio/)**
 
 I build evals for AI recommendations that drive product-led growth. This case study applies my eval principles to something new, voice agents answering patient calls at a medical practice.
