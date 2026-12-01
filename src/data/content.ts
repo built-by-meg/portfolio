@@ -9,6 +9,7 @@ export const author = {
   name: 'Meg Garland',
   role: 'Senior Product Manager · Product-led growth, Copilot',
   github: 'https://github.com/built-by-meg',
+  profile: 'https://github.com/built-by-meg/built-by-meg?tab=readme-ov-file',
   linkedin: 'https://www.linkedin.com/in/meg-garland/'
 };
 

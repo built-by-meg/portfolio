@@ -6,15 +6,15 @@ import { criterionTotal } from '../lib/format';
 export function Nav() {
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3 sm:px-8">
-        <a href="#top" className="font-display text-xl text-ink">
-          {author.name}
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+        <a href={author.profile} className="whitespace-nowrap font-display text-lg text-ink sm:text-xl transition-colors hover:text-accent">
+          My Portfolio
         </a>
         <nav className="flex items-center gap-5 text-sm text-muted">
           <a href="#pov" className="hidden transition-colors hover:text-ink sm:inline">
             My POV
           </a>
-          <a href="#lab" className="rounded-full bg-ink px-4 py-1.5 text-paper transition hover:bg-accent">
+          <a href="#lab" className="whitespace-nowrap rounded-full bg-ink px-4 py-1.5 text-paper transition hover:bg-accent">
             Run the eval
           </a>
         </nav>
