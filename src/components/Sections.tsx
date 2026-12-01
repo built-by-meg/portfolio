@@ -113,8 +113,8 @@ export function ResultsStrip() {
                 <div>
                   <p className="text-sm font-medium text-ink">{c.label}</p>
                   <p className="text-xs text-muted">
-                    {c.sim.variant === 'golden' ? 'Golden' : 'Failing'} ·{Math.round((total / max) * 100)}% · {r.checkpoint_summary.critical_failures} critical
-                    fails
+                    {c.sim.variant === 'golden' ? 'Passing example' : 'Failing example'} ·{' '}
+                    {Math.round((total / max) * 100)}% · {r.checkpoint_summary.critical_failures} critical fails
                   </p>
                 </div>
                 <Pill tone={r.call_grade === 'PASS' ? 'pass' : 'fail'}>{r.call_grade}</Pill>

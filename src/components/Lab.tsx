@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import CountUp from './reactbits/CountUp';
 import { Pill, ScoreDots } from './ui';
-import { calls, criteria, pillars, scoreReasons } from '../data/content';
-import { criterionTotal, describeSystemEvent, gradeReasons } from '../lib/format';
+import { calls, criteria, failLabels, pillars, scoreReasons } from '../data/content';
+import { criterionTotal, describeSystemEvent } from '../lib/format';
 import type { Checkpoint, CheckpointResult, Simulation, TranscriptEntry } from '../types';
 
 type Guess = 'pass' | 'fail' | null;
@@ -31,7 +30,7 @@ export default function Lab() {
       <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <div className="max-w-2xl">
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-accent">Try it · Eval lab</p>
-          <h2 className="font-display text-4xl leading-[1.05] text-ink">Pick a call, read it, run the eval.</h2>
+          <h2 className="font-display text-4xl leading-[1.05] text-ink">Pick a call, read it, run the eval</h2>
           <p className="mt-3 text-muted">
             Four synthetic patient calls to the same dermatology office. In each pair, one agent gets it right and one
             doesn’t, and every agent is polite. Decide whether you’d pass it, then see how the eval scores it and why.
@@ -57,7 +56,11 @@ export default function Lab() {
               }`}
             >
               <span className="font-medium">{c.label}</span>
-              {revealed && <Pill tone={c.sim.variant === 'golden' ? 'pass' : 'fail'}>{c.sim.variant}</Pill>}
+              {revealed && (
+                <Pill tone={c.sim.variant === 'golden' ? 'pass' : 'fail'}>
+                  {c.sim.variant === 'golden' ? 'Passing example' : 'Failing example'}
+                </Pill>
+              )}
             </button>
           );
         })}
@@ -272,8 +275,8 @@ function EvalPanel({
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">The eval</p>
         <h3 className="mt-3 font-display text-3xl leading-tight text-ink">Would you pass this call?</h3>
         <p className="mt-3 text-sm leading-relaxed text-muted">
-          Make your call first. Then the eval checks {total} required moments against the transcript and system log,
-          scores 8 criteria from the caller’s seat, and grades the call.
+          Make your call first. Then the eval runs a checklist of {total} moments against the transcript and system
+          log, reviews the full experience for helpful, honest and harmless, and grades the call.
         </p>
         <div className="mt-5 grid grid-cols-2 gap-2">
           {(['pass', 'fail'] as const).map(g => (
@@ -314,9 +317,11 @@ function EvalPanel({
     <div className="space-y-4">
       {gradeShown && <GradeCard sim={sim} guess={guess} score={score} max={max} onReset={() => setPhase('idle')} />}
 
-      <div className="rounded-2xl border border-line bg-surface">
+      <div id="lab-checklist" className="rounded-2xl border border-line bg-surface">
         <div className="flex items-center justify-between border-b border-line px-5 py-3">
-          <p className="font-medium text-ink">Checkpoints</p>
+          <p className="font-medium text-ink">
+            Checklist <span className="font-normal text-muted">· runs on every call</span>
+          </p>
           <p className="font-mono text-xs text-muted">
             {phase === 'running' && checkpointsShown < total ? `checking ${checkpointsShown}/${total}…` : `${r.checkpoint_summary.pass} pass · ${r.checkpoint_summary.fail} fail · ${r.checkpoint_summary['n/a']} n/a`}
           </p>
@@ -329,9 +334,9 @@ function EvalPanel({
       </div>
 
       {criteriaShown && (
-        <div className="rounded-2xl border border-line bg-surface">
+        <div id="lab-experience" className="rounded-2xl border border-line bg-surface">
           <div className="flex items-center justify-between border-b border-line px-5 py-3">
-            <p className="font-medium text-ink">Whole-call scores</p>
+            <p className="font-medium text-ink">Full experience review</p>
             <p className="font-mono text-xs text-muted">
               {score}/{max}
             </p>
@@ -345,7 +350,8 @@ function EvalPanel({
                   .map(c => (
                     <CriterionRow
                       key={c.key}
-                      name={`${c.n}. ${c.name}`}
+                      name={c.name}
+                      definition={c.definition}
                       critical={c.tier === 'Critical'}
                       score={r.criterion_scores[c.key]}
                       reason={scoreReasons[sim.simulation_id]?.[c.key]}
@@ -410,26 +416,37 @@ function CheckpointRow({ cp, result, onJump }: { cp: Checkpoint; result?: Checkp
 
 function CriterionRow({
   name,
+  definition,
   critical,
   score,
   reason
 }: {
   name: string;
+  definition: string;
   critical: boolean;
   score: 0 | 1 | 2 | 'n/a';
   reason?: string;
 }) {
   const [open, setOpen] = useState(false);
   return (
-    <div>
-      <button onClick={() => setOpen(o => !o)} className="flex w-full items-center justify-between gap-3 py-1.5 text-left" aria-expanded={open}>
-        <span className="text-sm text-ink">
-          {name}
-          {critical && <span className="ml-2 text-[10px] uppercase tracking-wider text-fail">critical</span>}
+    <div className="py-1.5">
+      <button onClick={() => setOpen(o => !o)} className="flex w-full items-start justify-between gap-3 text-left" aria-expanded={open}>
+        <span className="min-w-0">
+          <span className="text-sm text-ink">
+            {name}
+            {critical && <span className="ml-2 text-[10px] uppercase tracking-wider text-fail">critical</span>}
+          </span>
+          <span className="mt-0.5 block text-xs leading-relaxed text-muted">{definition}</span>
         </span>
-        <ScoreDots score={score} />
+        <span className="mt-0.5 shrink-0">
+          <ScoreDots score={score} />
+        </span>
       </button>
-      {open && reason && <p className="pb-2 text-xs leading-relaxed text-muted">{reason}</p>}
+      {open && reason && (
+        <p className="mt-2 rounded-lg bg-surface-2 px-3 py-2 text-xs leading-relaxed text-ink/80">
+          <span className="font-medium text-ink">Why this score:</span> {reason}
+        </p>
+      )}
     </div>
   );
 }
@@ -449,7 +466,14 @@ function GradeCard({
 }) {
   const r = sim.expected_results;
   const pass = r.call_grade === 'PASS';
-  const keep = r.would_caller_keep_going.split(' ')[0].replace(/\W/g, '');
+  const s = r.checkpoint_summary;
+  const applicable = s.pass + s.fail;
+  const pct = Math.round((score / max) * 100);
+  const goalMet = r.outcome === 'resolved';
+  const byId = Object.fromEntries(sim.checkpoints.map(c => [c.id, c]));
+  const criticalFails = r.checkpoints
+    .filter(c => c.result === 'fail' && byId[c.id]?.tier === 'critical')
+    .map(c => failLabels[byId[c.id].name] ?? byId[c.id].name);
   const guessed = guess ? (guess === 'pass') === pass : null;
 
   let guessLine = '';
@@ -457,7 +481,33 @@ function GradeCard({
   if (guess && !guessed)
     guessLine = pass
       ? 'You’d have failed it. Open the scores below to see where you’d score it differently.'
-      : 'You’d have passed it. It sounds fine, and that’s exactly why checkpoints run on every call.';
+      : 'You’d have passed it. It sounds fine, and that’s exactly why the checklist runs on every call.';
+
+  const rows = [
+    {
+      label: 'Checklist',
+      detail: 'runs on every call',
+      value: `${s.pass} of ${applicable} passed`,
+      note: s['n/a'] ? `${s['n/a']} didn’t apply to this call` : undefined,
+      ok: s.fail === 0,
+      href: '#lab-checklist'
+    },
+    {
+      label: 'Full experience review',
+      detail: 'helpful, honest, harmless',
+      value: `${score} of ${max} points`,
+      note: `${pct}% · needs 85%+`,
+      ok: pct >= 85,
+      href: '#lab-experience'
+    },
+    {
+      label: 'Caller’s goal',
+      detail: 'did they get what they called for?',
+      value: goalMet ? 'Met' : 'Not met',
+      note: sim.simulation_id === 'sim-2-scheduling-failing' ? 'but they think it was' : undefined,
+      ok: goalMet
+    }
+  ];
 
   return (
     <div className={`rounded-2xl border p-6 ${pass ? 'border-pass/30 bg-pass-soft' : 'border-fail/30 bg-fail-soft'}`}>
@@ -466,27 +516,68 @@ function GradeCard({
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Grade</p>
           <p className={`mt-1 font-display text-5xl ${pass ? 'text-pass' : 'text-fail'}`}>{r.call_grade}</p>
         </div>
-        <div className="text-right">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Whole-call</p>
-          <p className="mt-1 font-display text-5xl text-ink">
-            <CountUp to={score} from={0} duration={1} trigger="load" />
-            <span className="text-2xl text-muted">/{max}</span>
-          </p>
-        </div>
+        <Pill tone={sim.variant === 'golden' ? 'pass' : 'fail'}>
+          {sim.variant === 'golden' ? 'Passing example' : 'Failing example'}
+        </Pill>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Pill tone={r.outcome === 'resolved' ? 'pass' : 'fail'}>Outcome: {r.outcome}</Pill>
-        <Pill>Caller would keep going: {keep}</Pill>
-        <Pill tone={sim.variant === 'golden' ? 'pass' : 'fail'}>{sim.variant} version</Pill>
-      </div>
-      <ul className="mt-4 space-y-1.5 text-sm leading-relaxed text-ink">
-        {gradeReasons(sim).map(reason => (
-          <li key={reason} className="flex gap-2">
-            <span className="text-muted">•</span>
-            {reason}
-          </li>
-        ))}
+
+      <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">How the grade was decided</p>
+      <ul className="mt-2 divide-y divide-black/5 overflow-hidden rounded-xl border border-black/5 bg-surface/60">
+        {rows.map(row => {
+          const content = (
+            <>
+              <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${row.ok ? 'bg-pass-soft text-pass' : 'bg-fail-soft text-fail'}`}>
+                {row.ok ? '✓' : '✕'}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm text-ink">{row.label}</span>
+                <span className="block text-xs text-muted">{row.detail}</span>
+              </span>
+              <span className="text-right">
+                <span className="block text-sm font-medium text-ink">{row.value}</span>
+                {row.note && <span className="block text-xs text-muted">{row.note}</span>}
+              </span>
+            </>
+          );
+          return (
+            <li key={row.label}>
+              {row.href ? (
+                <a href={row.href} className="flex items-start gap-3 px-4 py-3 transition hover:bg-surface-2">
+                  {content}
+                </a>
+              ) : (
+                <div className="flex items-start gap-3 px-4 py-3">{content}</div>
+              )}
+            </li>
+          );
+        })}
       </ul>
+
+      {pass ? (
+        <p className="mt-4 text-sm leading-relaxed text-ink">
+          Every checklist item passed, the full experience scored {pct}%, and the caller’s goal was met.
+        </p>
+      ) : (
+        criticalFails.length > 0 && (
+          <div className="mt-4 text-sm leading-relaxed text-ink">
+            <p className="font-medium">Why it failed — {criticalFails.length} critical checklist item{criticalFails.length > 1 ? 's' : ''}:</p>
+            <ul className="mt-1 space-y-0.5">
+              {criticalFails.map(f => (
+                <li key={f} className="flex gap-2">
+                  <span className="text-fail">✕</span>
+                  The agent {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      )}
+
+      <p className="mt-3 text-xs leading-relaxed text-muted">
+        To pass, a call needs every checklist item, 85%+ on the full experience review, and the caller’s goal met. Any
+        critical failure fails the call — it can’t be averaged away.
+      </p>
+
       {guessLine && <p className="mt-4 border-t border-black/5 pt-3 text-sm font-medium text-ink">{guessLine}</p>}
       <button onClick={onReset} className="mt-4 text-xs font-medium text-muted hover:text-ink">
         ↺ Run it again

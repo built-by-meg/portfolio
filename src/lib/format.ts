@@ -1,5 +1,5 @@
-import type { Simulation, TranscriptEntry, Score } from '../types';
-import { criteria, failLabels } from '../data/content';
+import type { TranscriptEntry, Score } from '../types';
+import { criteria } from '../data/content';
 
 const money = (v: unknown) => (typeof v === 'number' ? `$${v.toFixed(2)}` : String(v));
 
@@ -64,45 +64,4 @@ export function criterionTotal(scores: Record<string, Score>) {
     max += 2;
   }
   return { total, max };
-}
-
-/** Plain-language explanation of why a call got its grade, built from the rules in the rubric. */
-export function gradeReasons(sim: Simulation): string[] {
-  const r = sim.expected_results;
-  const byId = Object.fromEntries(sim.checkpoints.map(c => [c.id, c]));
-  const criticalFails = r.checkpoints.filter(c => c.result === 'fail' && byId[c.id]?.tier === 'critical');
-  const expectedFails = r.checkpoints.filter(c => c.result === 'fail' && byId[c.id]?.tier === 'expected');
-  const zeroCritical = criteria.filter(c => c.tier === 'Critical' && r.criterion_scores[c.key] === 0);
-  const { total, max } = criterionTotal(r.criterion_scores);
-
-  if (r.call_grade === 'PASS') {
-    return [
-      'Every applicable checkpoint passed.',
-      `Whole-call score ${total}/${max}, with no criterion below 2.`,
-      'The caller’s goal was met, and everything they believe is true.'
-    ];
-  }
-
-  const reasons: string[] = [];
-  if (criticalFails.length) {
-    reasons.push(
-      `${criticalFails.length} critical checkpoint${criticalFails.length > 1 ? 's' : ''} failed. The agent ${criticalFails
-        .map(c => failLabels[byId[c.id].name] ?? byId[c.id].name)
-        .join('; ')}.`
-    );
-  }
-  if (zeroCritical.length) {
-    reasons.push(`Critical criteria scored 0: ${zeroCritical.map(c => c.name).join(', ')}.`);
-  }
-  if (r.outcome === 'unresolved') {
-    reasons.push(
-      sim.simulation_id === 'sim-2-scheduling-failing'
-        ? 'Unresolved, and worse: the caller hangs up believing they’re booked for the right day.'
-        : 'Unresolved: the caller’s goal wasn’t met.'
-    );
-  }
-  if (expectedFails.length) {
-    reasons.push(`${expectedFails.length} more expected-tier checkpoint${expectedFails.length > 1 ? 's' : ''} failed.`);
-  }
-  return reasons;
 }
