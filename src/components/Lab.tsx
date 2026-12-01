@@ -36,6 +36,9 @@ export default function Lab() {
             Four synthetic patient calls to the same dermatology office. In each pair, one agent gets it right and one
             doesn’t, and every agent is polite. Decide whether you’d pass it, then see how the eval scores it and why.
           </p>
+          <p className="mt-2 text-xs text-muted">
+            All calls, names and data are synthetic — no real patients, clinics or insurers.
+          </p>
         </div>
       </div>
 
